@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA RUN — скачай игру</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent: #7c5cff;
+    --accent-2: #00e0ff;
+    --bg-dark: #0b0b1a;
+    --text: #f2f2fa;
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 20%, #2b1e5c 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, #0e4d64 0%, transparent 45%),
+                var(--bg-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 6vw;
+    position: sticky;
+    top: 0;
+    background: rgba(11, 11, 26, 0.7);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 0.95rem;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; }
+
+  /* ---------- Главный блок ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12vh 6vw 8vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    max-width: 560px;
+    margin: 24px 0 40px;
+    font-size: 1.15rem;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  /* ---------- Кнопка «Скачать игру» ---------- */
+  .btn-download {
+    position: relative;
+    display: inline-block;
+    padding: 18px 56px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 60px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 25px rgba(124, 92, 255, 0.55);
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .btn-download:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 45px rgba(0, 224, 255, 0.7);
+  }
+  .btn-download:active { transform: scale(0.97); }
+
+  /* Блик, пробегающий по кнопке */
+  .btn-download::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3s infinite;
+  }
+  @keyframes shine {
+    0%   { left: -60%; }
+    60%  { left: 130%; }
+    100% { left: 130%; }
+  }
+
+  .version {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    opacity: 0.55;
+  }
+
+  /* ---------- Карточки возможностей ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    padding: 4vh 8vw 10vh;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 32px 28px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+  }
+  .card .icon { font-size: 2.2rem; }
+  .card h3 { margin: 14px 0 10px; font-size: 1.2rem; }
+  .card p { font-size: 0.95rem; opacity: 0.75; line-height: 1.5; }
+
+  footer {
+    text-align: center;
+    padding: 28px;
+    font-size: 0.85rem;
+    opacity: 0.45;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NOVA RUN</div>
+  <nav>
+    <a href="#">Главная</a>
+    <a href="#">Скриншоты</a>
+    <a href="#">Новости</a>
+    <a href="#">Поддержка</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Отправляйся в <span>Тайна древних руин</span></h1>
+  <p>Динамичный космический раннер с бесконечными трассами, боссами и прокачкой. Бесплатно — без регистрации и рекламы.</p>
+
+  <!-- Кнопка «Скачать игру» -->
+  <a class="btn-download" href="file:///C:/Users/golov/Desktop/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D1%85%20%D1%80%D1%83%D0%B8%D0%BD%203D.zip" download>⬇ Скачать игру</a>
+  <div class="version">Windows 10/11 · версия 1.4.2 · 850 МБ</div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <div class="icon">🚀</div>
+    <h3>Молниеносный геймплей</h3>
+    <p>Рывки, дэш и гравитационные петли — ни одной скучной секунды.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🌌</div>
+    <h3>Живые миры</h3>
+    <p>Каждая трасса генерируется заново: ни один забег не повторится.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🏆</div>
+    <h3>Рейтинг игроков</h3>
+    <p>Соревнуйся с друзьями и поднимайся в глобальном топе.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🎮</div>
+    <h3>Управление с одного пальца</h3>
+    <p>Одна кнопка — вся игра. Просто и затягивающе.</p>
+  </div>
+</section>
+
+<footer>© 2026 NOVA RUN. Все права защищены.</footer>
+
+</body>
+</html>
+<div class="file:///C:/Users/golov/Desktop/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D1%85%20%D1%80%D1%83%D0%B8%D0%BD%203D.zip">
+  <a class="btn-download" href="file:///C:/Users/golov/Desktop/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D1%85%20%D1%80%D1%83%D0%B8%D0%BD%203D.zip" download>⬇ Windows</a>
+  <a class="btn-download" href="file:///C:/Users/golov/Desktop/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D1%85%20%D1%80%D1%83%D0%B8%D0%BD%203D.zip" download>⬇ Android</a>
+  <a class="btn-download" href="file:///C:/Users/golov/Desktop/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D1%85%20%D1%80%D1%83%D0%B8%D0%BD%203D.zip" target="_blank">⬇ Облако</a>
+</div>
